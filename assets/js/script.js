@@ -54,7 +54,7 @@ links.forEach(link => {
 document.addEventListener("DOMContentLoaded", function() {
     new Typed("#typed-text", {
         strings: [
-        "Kelompok Bermain Puri Bangsa merupakan salah satu lembaga yang melayani pendidikan anak usia dini jalur pendidikan non formal di bawah naungan Yayasan Puri Bangsa yang melayani pendidikan anak usia 2-4 tahun."
+        "Kelompok Bermain Puri Bangsa merupakan salah satu lembaga yang melayani pendidikan anak usia dini jalur pendidikan non formal di bawah naungan Yayasan Pendidikan Puri Bangsa yang melayani pendidikan anak usia 2-4 tahun."
         ],
         typeSpeed: 20,
         backSpeed: 0,

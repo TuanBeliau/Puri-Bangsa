@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="./logo.png" type="img/png">
+  <title>Puri Bangsa</title>
+  <meta name="description" content="KB dan TK Puri Bangsa, layanan pendidikan anak 1-6 tahun dengan kurikulum kreatif dan berkarakter.">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --nav: #f9fafb;
+      --hero-gradient: linear-gradient(to right, #4ade80, #86efac, #ffffff);
+      --card-color: #f1f5f9;
+      --section-gradient: linear-gradient(to right, #4ade80, #67e996, #86efac);
+      --icon-color: #000000;
+      --hover-bg: #e5e7eb;   
+    }
+    .dark {
+      --bg: #111827;
+      --text: #f9fafb;
+      --nav: #1f2937;
+      --hero-gradient: linear-gradient(to right, #059669, #065f46, #000000);
+      --card-color: #1f2937;
+      --section-gradient: linear-gradient(to right, #059669, #065f46, #000000);
+      --icon-color: #ffffff;
+      --hover-bg: #374151; 
+    }
+    .hover-effect:hover {
+      background-color: var(--hover-bg);
+      transition: all 0.3s ease-in-out;
+    }
+    .hero-gradient {
+      background-image: var(--hero-gradient);
+    }
+    .card-color {
+      background-color: var(--card-color);
+    }
+    .section-gradient {
+      background-image: var(--section-gradient);
+    }
+    .icon-color {
+      color: var(--icon-color);
+    }
+  </style>
+</head>
+<body class="bg-[var(--bg)] text-[var(--text)] transition-colors duration-300 overscroll-none">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-[var(--nav)] shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        
+        <!-- Brand -->
+        <div class="flex items-center space-x-2">
+          <span class="text-2xl font-bold text-green-500">
+            <img src="./logo.png" alt="Logo Puri Bangsa" class="w-16 h-16">
+          </span>
+        </div>
+
+        <!-- Menu (Desktop) -->
+        <div class="hidden md:flex space-x-6 font-medium">
+          <a href="#beranda" class="nav-links hover:text-green-500 transition">Beranda</a>
+          <a href="#layanan" class="nav-links hover:text-green-500 transition">Layanan</a>
+          <a href="#kontak" class="nav-links hover:text-green-500 transition">Kontak</a>
+          <a href="#tentang_kami" class="nav-links hover:text-green-500 transition">Tentang Kami</a>
+        </div>
+
+        <!-- Right Section: Theme + Hamburger -->
+        <div class="flex items-center space-x-2">
+          <!-- Theme Toggle Button -->
+          <button 
+            id="themeToggle" 
+            class="p-2 rounded-full bg-green-500 text-white hover:bg-green-600 transition"
+          >
+            🌙
+          </button>
+
+          <!-- Hamburger (Mobile only) -->
+          <div class="md:hidden">
+            <button id="menuToggle" class="p-2 rounded-md hover-effect focus:outline-none">
+              <svg xmlns="http://www.w3.org/2000/svg" 
+                  class="h-6 w-6 icon-color" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[var(--nav)] px-4 pb-4 space-y-2 font-medium">
+      <a href="#beranda" class="block hover:text-green-500 transition">Beranda</a>
+      <a href="#layanan" class="block hover:text-green-500 transition">Layanan</a>
+      <a href="#kontak" class="block hover:text-green-500 transition">Kontak</a>
+      <a href="#tentang_kami" class="block hover:text-green-500 transition">Tentang Kami</a>
+    </div>
+  </nav>
+
+  <!-- Beranda Section -->
+  <section id="beranda" class="min-h-screen space-y-16">
+
+    <!-- Hero Section -->
+    <div class="h-screen grid grid-cols-1 md:grid-cols-2 hero-gradient">
+      <!-- Kiri (teks/isi) -->
+      <div class="flex flex-col justify-center items-start p-12" data-aos="fade-down">
+        <h1 class="text-4xl font-bold mb-4">Selamat Datang di Website Resmi TK Puri Bangsa</h1>
+        <p id="typed-text" class="text-lg mb-6"></p>
+        <button class="px-6 py-3 bg-green-600 rounded-xl shadow-lg hover:bg-green-700 transition">
+          Get Started
+        </button>
+      </div>
+
+      <!-- Kanan (gambar) -->
+      <div class="flex justify-center items-center p-6" data-aos="fade-down">
+        <div class="relative w-full h-[300px] md:w-[600px] md:h-[400px] overflow-hidden rounded-2xl shadow-xl flex justify-center items-center">
+          
+          <!-- Gambar Slideshow -->
+          <div class="slideshow w-full h-full">
+            <img src="./assets/images/documentary_1.jpg" alt="Student Documentary 1" class="w-full h-full object-cover rounded-2xl">
+            <img src="./assets/images/documentary_4.jpg" alt="Student Documentary 2" class="w-full h-full object-cover rounded-2xl hidden">
+            <img src="./assets/images/documentary_3.jpg" alt="Student Documentary 3" class="w-full h-full object-cover rounded-2xl hidden">
+          </div>
+
+          <!-- Tombol Navigasi -->
+          <button id="prevBtn" class="absolute left-2 top-1/2 -translate-y-1/2 bg-green-600 text-white p-2 rounded-full shadow hover:bg-green-700">❮</button>
+          <button id="nextBtn" class="absolute right-2 top-1/2 -translate-y-1/2 bg-green-600 text-white p-2 rounded-full shadow hover:bg-green-700">❯</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Class Infomatin -->
+    <div class="pb-20 space-y-10" data-aos="fade-down">
+      <div class="space-y-5">
+        <h1 class="text-center text-4xl font-bold">Kelas Yang Tersedia</h1>
+        <h1 class="text-center text-2xl">KB Puri Bangsa memiliki 3 kelas yaitu</h1>
+      </div>
+      
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-1">
+        <div class="card-color max-w-sm mx-auto p-6 rounded-2xl shadow-lg text-center">
+          <!-- Icon -->
+          <div class="flex justify-center mb-4">
+            <div class="p-4 bg-pink-100 rounded-full">
+              <!-- Sparkle Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24" stroke-width="1.5" 
+                  stroke="currentColor" 
+                  class="h-8 w-8 text-pink-600">
+                <path stroke-linecap="round" stroke-linejoin="round" 
+                      d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 
+                      12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 
+                      3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 
+                      3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 
+                      3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 
+                      16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 
+                      1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/>
+              </svg>
+
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h3 class="text-xl font-semibold mb-2">
+            Toddler Class
+          </h3>
+
+          <!-- Description -->
+          <p>
+            Toddler Class untuk anak usia 1–2 tahun dengan kegiatan bermain penuh keajaiban.
+          </p>
+        </div>
+
+        <div class="card-color max-w-sm mx-auto p-6 rounded-2xl shadow-lg text-center">
+          <!-- Icon -->
+          <div class="flex justify-center mb-4">
+            <div class="p-4 bg-yellow-100 rounded-full">
+              <!-- Puzzle Piece -->
+              <svg xmlns="http://www.w3.org/2000/svg" 
+                  class="h-8 w-8 text-yellow-600" 
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M19 11h-2a1 1 0 01-1-1V8a2 2 0 00-2-2h-2V4a1 1 0 00-1-1H9a2 2 0 00-2 2v2H5a1 1 0 00-1 1v2H2a1 1 0 00-1 1v2h2a1 1 0 011 1v2a2 2 0 002 2h2v2a1 1 0 001 1h2a2 2 0 002-2v-2h2a1 1 0 001-1v-2h2a2 2 0 002-2v-2a1 1 0 00-1-1z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h3 class="text-xl font-semibold mb-2">
+            Play Group Class
+          </h3>
+
+          <!-- Description -->
+          <p>
+            Play Group Class untuk usia 2–4 tahun dengan aktivitas bermain sambil belajar bersama teman.
+          </p>
+        </div>
+
+        <div class="card-color max-w-sm mx-auto p-6 rounded-2xl shadow-lg text-center">
+          <!-- Icon -->
+          <div class="flex justify-center mb-4">
+            <div class="p-4 bg-green-100 rounded-full">
+              <!-- Book Open -->
+              <svg xmlns="http://www.w3.org/2000/svg" 
+                  class="h-8 w-8 text-green-600" 
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h3 class="text-xl font-semibold mb-2">
+            Kindy Class
+          </h3>
+
+          <!-- Description -->
+          <p>
+            Kindy Class untuk usia 4–6 tahun dengan kegiatan belajar terstruktur dan menyenangkan.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visi and Mission -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-12 rounded-2xl section-gradient" data-aos="fade-down">
+      <!-- Teks -->
+      <div>
+        <h1 class="text-2xl font-bold mb-6">
+          Sebagai lembaga yang mengutamakan pendidikan berkarakter, 
+          maka KB Puri Bangsa mewujudkan beberapa layanan sebagai berikut:
+        </h1>
+        <ul class="space-y-3 pl-6 list-disc">
+          <li>
+            Layanan Pendidikan bermitra dengan Dinas Pendidikan Kabupaten Sleman,
+            Organisasi Profesi Himpaudi, dan Forum PAUD.
+          </li>
+          <li>
+            Layanan pengembangan kreativitas anak melalui metode bermain sambil belajar.
+          </li>
+          <li>
+            Layanan pembinaan karakter anak dengan pendekatan religius dan sosial.
+          </li>
+          <li>
+            Layanan pendampingan orang tua melalui seminar, parenting class, 
+            dan konsultasi perkembangan anak.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Documentary -->
+      <div class="flex justify-center items-center">
+        <div class="p-6 bg-green-100 rounded-full shadow-lg">
+          <img 
+            src="./assets/images/documentary_2.jpg" 
+            alt="Dokumentasi"
+            class="w-80 h-80 rounded-full object-cover"
+          >
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="p-6 text-center">
+    <p>© 2025 TK Puri Bangsa. All rights reserved.</p>
+  </footer>
+
+  <script src="./assets/js/script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+</body>
+</html>
